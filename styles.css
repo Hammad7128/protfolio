@@ -456,39 +456,6 @@ body {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-  };
-  .asalamoalikum{
-    font-size: 48px;
-  }
-
-  .role {
-    font-size: 20px;
-  }
-
-  .bio {
-    font-size: 16px;
-  }
-
-  .quick-links {
-    gap: 16px;
-  }
-
-  .skill-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-methods {
-    grid-template-columns: 1fr;
-  }
-
-  .project-meta {
-    flex-direction: row;
-  }
-
-  .blog-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
   }
 }
 
@@ -503,19 +470,97 @@ body {
 
   .section {
     margin-bottom: 80px;
-  };
-  .asalamoalikum{
-    .main-title {
-    font-size: 36px;
+  }
+}
+
+/* Community Section Styles */
+.community-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.community-card {
+  display: flex;
+  gap: 32px;
+  padding: 32px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  align-items: flex-start;
+}
+
+.community-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+}
+
+.community-logo {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.community-logo img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.community-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.community-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.community-role {
+  font-size: 14px;
+  color: var(--accent-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.community-description {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Responsive Community Card */
+@media (max-width: 768px) {
+  .community-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 24px;
   }
 
-  .container {
-    padding: 40px 20px;
+  .community-logo {
+    width: 80px;
+    height: 80px;
   }
 
-  .section {
-    margin-bottom: 80px;
-  }
+  .community-logo img {
+    width: 60px;
+    height: 60px;
   }
 }
 
