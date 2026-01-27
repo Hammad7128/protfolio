@@ -27,22 +27,7 @@ function calculateUptime() {
 window.addEventListener("load", startTimer);
 
 // Glitch Effect on Mouse Move
-document.addEventListener("DOMContentLoaded", () => {
-  calculateUptime()
-  setInterval(calculateUptime, 1000)
-  loadBlogPosts() // Load blog posts dynamically
 
-  const glitchTitle = document.querySelector(".glitch")
-  if (glitchTitle) {
-    glitchTitle.addEventListener("mouseover", () => {
-      glitchTitle.style.animation = "glitch 0.3s infinite"
-    })
-
-    glitchTitle.addEventListener("mouseout", () => {
-      glitchTitle.style.animation = ""
-    })
-  }
-})
 
 // Smooth scroll for internal links (if you add navigation)
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -96,9 +81,12 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe all sections
 document.addEventListener("DOMContentLoaded", () => {
+  console.log("[v0] DOM Content Loaded - Initializing all functions")
+  
   calculateUptime()
   setInterval(calculateUptime, 1000)
   loadBlogPosts()
+  initContactForm()
 
   document.getElementById("year").textContent = new Date().getFullYear()
 
@@ -106,6 +94,17 @@ document.addEventListener("DOMContentLoaded", () => {
   sections.forEach((section) => {
     observer.observe(section)
   })
+
+  // Glitch effect on title
+  const glitchTitle = document.querySelector(".glitch")
+  if (glitchTitle) {
+    glitchTitle.addEventListener("mouseover", () => {
+      glitchTitle.style.animation = "glitch 0.3s infinite"
+    })
+    glitchTitle.addEventListener("mouseout", () => {
+      glitchTitle.style.animation = ""
+    })
+  }
 })
 
 // Add typing effect to terminal text (optional enhancement)
@@ -132,6 +131,132 @@ function typeWriter(element, text, speed = 100) {
          typeWriter(terminalText, originalText, 150);
      }
  });
+
+// ==================== CONTACT FORM HANDLING ====================
+
+function initContactForm() {
+  console.log("[v0] Initializing contact form")
+  const form = document.getElementById("contactForm")
+  if (!form) {
+    console.log("[v0] Contact form not found")
+    return
+  }
+
+  console.log("[v0] Contact form found - adding submit listener")
+  form.addEventListener("submit", handleFormSubmit)
+
+  // Add real-time validation
+  const inputs = form.querySelectorAll(".form-input, .form-textarea")
+  inputs.forEach((input) => {
+    input.addEventListener("blur", () => validateField(input))
+    input.addEventListener("input", () => {
+      // Clear error when user starts typing
+      if (input.parentElement.classList.contains("error")) {
+        clearFieldError(input)
+      }
+    })
+  })
+}
+
+function validateField(input) {
+  const { name, value } = input
+  const errorElement = document.getElementById(`${name}Error`)
+  let error = ""
+
+  switch (name) {
+    case "name":
+      if (!value.trim()) {
+        error = "Name is required"
+      } else if (value.trim().length < 2) {
+        error = "Name must be at least 2 characters"
+      }
+      break
+
+    case "email":
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!value.trim()) {
+        error = "Email is required"
+      } else if (!emailRegex.test(value)) {
+        error = "Please enter a valid email"
+      }
+      break
+
+    case "subject":
+      if (!value.trim()) {
+        error = "Subject is required"
+      } else if (value.trim().length < 3) {
+        error = "Subject must be at least 3 characters"
+      }
+      break
+
+    case "message":
+      if (!value.trim()) {
+        error = "Message is required"
+      } else if (value.trim().length < 10) {
+        error = "Message must be at least 10 characters"
+      }
+      break
+  }
+
+  if (error) {
+    showFieldError(input, error, errorElement)
+  } else {
+    clearFieldError(input, errorElement)
+  }
+
+  return !error
+}
+
+function showFieldError(input, error, errorElement) {
+  input.parentElement.classList.add("error")
+  if (errorElement) {
+    errorElement.textContent = error
+    errorElement.classList.add("show")
+  }
+}
+
+function clearFieldError(input, errorElement = null) {
+  input.parentElement.classList.remove("error")
+  const err = errorElement || document.getElementById(`${input.name}Error`)
+  if (err) {
+    err.textContent = ""
+    err.classList.remove("show")
+  }
+}
+
+function handleFormSubmit(e) {
+  const form = e.target
+  const inputs = form.querySelectorAll(".form-input, .form-textarea")
+
+  // Validate all fields before submission
+  let isValid = true
+  inputs.forEach((input) => {
+    if (!validateField(input)) {
+      isValid = false
+    }
+  })
+
+  // If validation fails, prevent form submission
+  if (!isValid) {
+    e.preventDefault()
+    showFormStatus("Please fix the errors above", "error")
+    return
+  }
+
+  // If validation passes, FormSubmit will handle the submission
+  // Show loading state while submitting
+  const submitButton = form.querySelector(".form-submit")
+  submitButton.disabled = true
+  submitButton.querySelector(".submit-text").textContent = "Sending..."
+}
+
+function showFormStatus(message, type) {
+  const statusElement = document.getElementById("formStatus")
+  if (statusElement) {
+    statusElement.textContent = message
+    statusElement.className = `form-status ${type}`
+  }
+}
 
 function loadBlogPosts() {
   console.log("[v0] Loading blog posts...")

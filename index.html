@@ -118,7 +118,7 @@
             <div class="community-list">
                 <div class="community-card">
                     <div class="community-logo">
-                        <img src="/placeholder.svg?height=80&width=80" alt="PROPROGRAMMERS Community Logo">
+                        <img src="public/pp.jpeg" alt="PROPROGRAMMERS Community Logo">
                     </div>
                     <div class="community-info">
                         <h3 class="community-title">PROPROGRAMMERS</h3>
@@ -140,6 +140,47 @@
         <section class="section" id="contact">
             <h2 class="section-heading">Contact</h2>
             <p class="contact-intro">If you'd like to discuss a project or just say hi, I'm always down to chat.</p>
+            
+            <!-- Modern Contact Form -->
+            <form class="contact-form" id="contactForm" action="https://formsubmit.co/el/zivogo" method="POST">
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required>
+                    <span class="form-error" id="nameError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required>
+                    <span class="form-error" id="emailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject" class="form-label">Subject</label>
+                    <input type="text" id="subject" name="subject" class="form-input" placeholder="What's this about?" required>
+                    <span class="form-error" id="subjectError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" class="form-textarea" placeholder="Your message here..." rows="5" required></textarea>
+                    <span class="form-error" id="messageError"></span>
+                </div>
+                
+                <!-- FormSubmit hidden fields -->
+                <input type="hidden" name="_subject" value="New Contact Form Submission from Portfolio">
+                <input type="hidden" name="_next" value="https://yourdomain.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <button type="submit" class="form-submit">
+                    <span class="submit-text">Send Message</span>
+                    <span class="submit-arrow">→</span>
+                </button>
+                
+                <div class="form-status" id="formStatus"></div>
+            </form>
+            
+            <div class="contact-divider"></div>
             
             <div class="contact-methods">
                 <a href="mailto:hammadamajd7128@gmail.com" class="contact-method">
@@ -175,4 +216,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-
