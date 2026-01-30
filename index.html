@@ -142,7 +142,7 @@
             <p class="contact-intro">If you'd like to discuss a project or just say hi, I'm always down to chat.</p>
             
             <!-- Modern Contact Form -->
-            <form class="contact-form" id="contactForm" action="https://formsubmit.co/el/zivogo" method="POST">
+            <form class="contact-form" id="contactForm" method="POST">
                 <div class="form-group">
                     <label for="name" class="form-label">Name</label>
                     <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required>
@@ -166,11 +166,6 @@
                     <textarea id="message" name="message" class="form-textarea" placeholder="Your message here..." rows="5" required></textarea>
                     <span class="form-error" id="messageError"></span>
                 </div>
-                
-                <!-- FormSubmit hidden fields -->
-                <input type="hidden" name="_subject" value="New Contact Form Submission from Portfolio">
-                <input type="hidden" name="_next" value="https://yourdomain.com/thank-you.html">
-                <input type="hidden" name="_captcha" value="false">
                 
                 <button type="submit" class="form-submit">
                     <span class="submit-text">Send Message</span>

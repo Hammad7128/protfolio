@@ -1,3 +1,25 @@
+// form submiton 
+async function submitContactForm(formData) {
+  try {
+    const response = await fetch('https://script.google.com/macros/s/AKfycbxjbl5v1anDTTV-CPLKEE4shqruV4wwZcNOcF0OTnLm9vNt06NPj3KOc_waD2_WoUAd/exec', {
+      method: 'POST',
+      body: new URLSearchParams(formData)
+    });
+    
+    const result = await response.json();
+    
+    if (result.result === 'success') {
+      console.log('Form submitted successfully');
+      return { success: true, message: 'Thank you for your submission!' };
+    } else {
+      return { success: false, message: 'An error occurred' };
+    }
+  } catch (error) {
+    console.error('Submission error:', error);
+    return { success: false, message: 'Network error' };
+  }
+}
+
 // Uptime Calculator
 let startTime;
 
@@ -225,8 +247,10 @@ function clearFieldError(input, errorElement = null) {
 }
 
 function handleFormSubmit(e) {
+  e.preventDefault()
   const form = e.target
   const inputs = form.querySelectorAll(".form-input, .form-textarea")
+  const submitButton = form.querySelector(".form-submit")
 
   // Validate all fields before submission
   let isValid = true
@@ -238,16 +262,44 @@ function handleFormSubmit(e) {
 
   // If validation fails, prevent form submission
   if (!isValid) {
-    e.preventDefault()
     showFormStatus("Please fix the errors above", "error")
     return
   }
 
-  // If validation passes, FormSubmit will handle the submission
-  // Show loading state while submitting
-  const submitButton = form.querySelector(".form-submit")
+  // Prepare form data
+  const formData = new FormData(form)
+  const data = Object.fromEntries(formData)
+
+  console.log("[v0] Submitting form with data:", data)
+
+  // Show loading state
   submitButton.disabled = true
   submitButton.querySelector(".submit-text").textContent = "Sending..."
+
+  // Submit to Google Apps Script
+  submitContactForm(data)
+    .then((result) => {
+      console.log("[v0] Form submission result:", result)
+      if (result.success) {
+        showFormStatus("Message sent successfully!", "success")
+        form.reset()
+        // Reset button after 3 seconds
+        setTimeout(() => {
+          submitButton.disabled = false
+          submitButton.querySelector(".submit-text").textContent = "Send Message"
+        }, 3000)
+      } else {
+        showFormStatus(result.message || "Failed to send message", "error")
+        submitButton.disabled = false
+        submitButton.querySelector(".submit-text").textContent = "Send Message"
+      }
+    })
+    .catch((error) => {
+      console.error("[v0] Form submission error:", error)
+      showFormStatus("Network error. Please try again.", "error")
+      submitButton.disabled = false
+      submitButton.querySelector(".submit-text").textContent = "Send Message"
+    })
 }
 
 function showFormStatus(message, type) {
